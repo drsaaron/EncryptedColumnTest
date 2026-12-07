@@ -11,6 +11,7 @@ import com.blazartech.encryptedcolumntest.data.AppContext;
 import com.blazartech.encryptedcolumntest.data.CryptoConverterImpl;
 import com.blazartech.encryptedcolumntest.data.Gender;
 import static com.blazartech.encryptedcolumntest.data.Gender.Female;
+import static com.blazartech.encryptedcolumntest.data.Gender.Male;
 import com.blazartech.encryptedcolumntest.data.PersonData;
 import com.blazartech.encryptedcolumntest.data.PrivateKeyProviderImpl;
 import java.util.Collection;
@@ -102,14 +103,14 @@ public class PersonDataRepositoryTest {
         // can't use an SQL because we need to encrypt the name
         
         PersonData p1 = new PersonData();
-        p1.setGender(Gender.Male);
+        p1.setGender(Male);
         p1.setName("first person");
         p1.setNickName("1st dude");
         
         instance.save(p1);
         
         PersonData p2 = new PersonData();
-        p2.setGender(Gender.Female);
+        p2.setGender(Female);
         p2.setName("second person");
         p2.setNickName("2nd individual");
         
@@ -127,7 +128,7 @@ public class PersonDataRepositoryTest {
     public void testFindByGender() {
         log.info("findByGender");
         
-        Gender g = Gender.Male;
+        Gender g = Male;
         Collection<PersonData> result = instance.findByGender(g);
         
         assertNotNull(result);
