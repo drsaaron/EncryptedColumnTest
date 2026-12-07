@@ -10,6 +10,7 @@ import com.blazartech.encryptedcolumntest.config.JPAVendorAdapterConfiguration;
 import com.blazartech.encryptedcolumntest.data.AppContext;
 import com.blazartech.encryptedcolumntest.data.CryptoConverterImpl;
 import com.blazartech.encryptedcolumntest.data.Gender;
+import static com.blazartech.encryptedcolumntest.data.Gender.Female;
 import com.blazartech.encryptedcolumntest.data.PersonData;
 import com.blazartech.encryptedcolumntest.data.PrivateKeyProviderImpl;
 import java.util.Collection;
@@ -98,15 +99,19 @@ public class PersonDataRepositoryTest {
     @BeforeEach
     public void setUp() {
         
+        // can't use an SQL because we need to encrypt the name
+        
         PersonData p1 = new PersonData();
         p1.setGender(Gender.Male);
         p1.setName("first person");
+        p1.setNickName("1st dude");
         
         instance.save(p1);
         
         PersonData p2 = new PersonData();
         p2.setGender(Gender.Female);
         p2.setName("second person");
+        p2.setNickName("2nd individual");
         
         instance.save(p2);
     }
@@ -136,5 +141,17 @@ public class PersonDataRepositoryTest {
         Collection<PersonData> p = instance.findAll();
         assertNotNull(p);
         assertEquals(2, p.size());
+    }
+    
+    @Test
+    public void testFindByNickNameContains() {
+        log.info("findByNickNameContains");
+        
+        Collection<PersonData> p = instance.findByNickNameContains("nd");
+        assertNotNull(p);
+        assertEquals(1, p.size());
+        
+        PersonData psn = p.iterator().next();
+        assertEquals(Female, psn.getGender());
     }
 }

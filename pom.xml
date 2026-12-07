@@ -3,7 +3,7 @@
     <modelVersion>4.0.0</modelVersion>
     <groupId>com.blazartech</groupId>
     <artifactId>EncryptedColumnTest</artifactId>
-    <version>1.25-RELEASE</version>
+    <version>1.26-RELEASE</version>
     <packaging>jar</packaging>
     <properties>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
@@ -100,7 +100,7 @@
         <dependency>
             <groupId>com.blazartech</groupId>
             <artifactId>EnumWithDBValueBacking</artifactId>
-            <version>1.7-RELEASE</version>
+            <version>1.8-RELEASE</version>
         </dependency>
         
         <dependency>
