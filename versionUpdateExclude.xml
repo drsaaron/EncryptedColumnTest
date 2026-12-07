@@ -9,7 +9,8 @@
     <rule groupId="org.eclipse.persistence" artifactId="eclipselink">
       <ignoreVersions>
 	<ignoreVersion type="regex">.*-B\d+</ignoreVersion> <!-- ignore beta versions -->
-        <ignoreVersion type="regex">.*-RC\d</ignoreVersion> <!-- irnore release candidate versions -->
+        <ignoreVersion type="regex">.*-RC\d</ignoreVersion> <!-- ignore release candidate versions -->
+        <ignoreVersion type="regex">.*-M\d</ignoreVersion>  <!-- ignore release milestone versions -->
       </ignoreVersions>
     </rule>
   </rules>
